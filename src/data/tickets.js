@@ -1,0 +1,111 @@
+const tickets = [
+  {
+    id: 1,
+    title: 'Computador não liga',
+    description: 'Computador não inicia após queda de energia.',
+    requester: 'João Silva',
+    category: 'Hardware',
+    priority: 'Alta',
+    status: 'Concluído',
+    createdAt: new Date(),
+  },
+  {
+    id: 2,
+    title: 'Impressora não está imprimindo',
+    description: 'Coloco para imprmir e não acontece nada',
+    requester: 'Rafael Silva',
+    category: 'Hardware',
+    priority: 'Baixa',
+    status: 'Aberto',
+    createdAt: new Date(),
+  },
+  {
+    id: 3,
+    title: 'Internet não funciona no computador',
+    description: 'Não consigo acessar nada na internet.',
+    requester: 'Isabela Silva',
+    category: 'Internet',
+    priority: 'Média',
+    status: 'Em andamento',
+    createdAt: new Date(),
+  },
+  {
+    id: 4,
+    title: 'Sem acesso à rede Wi-Fi',
+    description:
+      'Notebook não consegue conectar na rede corporativa, apenas aparece como "Sem Internet".',
+    requester: 'Mariana Costa',
+    category: 'Rede',
+    priority: 'Alta',
+    status: 'Aberto',
+    createdAt: new Date(),
+  },
+  {
+    id: 5,
+    title: 'Erro ao abrir o sistema ERP',
+    description:
+      'Ao tentar fazer login no ERP, o sistema exibe mensagem de "Erro de conexão com o banco de dados".',
+    requester: 'Carlos Eduardo',
+    category: 'Software',
+    priority: 'Alta',
+    status: 'Em andamento',
+    createdAt: new Date(),
+  },
+  {
+    id: 6,
+    title: 'Impressora não imprime',
+    description:
+      'Documentos ficam presos na fila de impressão da impressora do 2º andar.',
+    requester: 'Fernanda Oliveira',
+    category: 'Hardware',
+    priority: 'Média',
+    status: 'Aberto',
+    createdAt: new Date(),
+  },
+  {
+    id: 7,
+    title: 'Solicitação de reset de senha',
+    description:
+      'Usuário bloqueou a conta após errar a senha três vezes seguidas.',
+    requester: 'Ricardo Almeida',
+    category: 'Acesso',
+    priority: 'Baixa',
+    status: 'Concluído',
+    createdAt: new Date(),
+  },
+  {
+    id: 8,
+    title: 'Monitor secundário piscando',
+    description:
+      'A tela secundária fica apagando e voltando intermitentemente durante o uso.',
+    requester: 'Juliana Santos',
+    category: 'Hardware',
+    priority: 'Média',
+    status: 'Em andamento',
+    createdAt: new Date(),
+  },
+  {
+    id: 9,
+    title: 'Instalação do pacote Office',
+    description:
+      'Novo colaborador precisa da instalação e ativação do Microsoft Office na máquina.',
+    requester: 'Lucas Pereira',
+    category: 'Software',
+    priority: 'Baixa',
+    status: 'Aberto',
+    createdAt: new Date(),
+  },
+  {
+    id: 10,
+    title: 'Lentidão extrema no navegador',
+    description:
+      'Google Chrome travando e consumindo muita memória RAM ao abrir planilhas.',
+    requester: 'Patrícia Lima',
+    category: 'Software',
+    priority: 'Média',
+    status: 'Concluído',
+    createdAt: new Date(),
+  },
+];
+
+export default tickets;

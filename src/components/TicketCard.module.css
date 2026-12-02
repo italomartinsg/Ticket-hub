@@ -1,0 +1,21 @@
+.priorityHigh{
+  color: red;
+}
+.priorityMedium {
+  color: yellow;
+}
+
+.priorityLow{
+  color: green;
+}
+    
+
+.statusCompleted{
+  color: green;
+}
+.statusOpen{
+  color: red;
+}
+.statusInProgress{
+  color: blue;
+}
