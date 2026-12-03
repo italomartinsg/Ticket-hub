@@ -1,7 +1,6 @@
 import styles from './TicketCard.module.css';
 
 const TicketCard = ({ ticket, onStatusChange }) => {
-  console.log(ticket);
   const statusClasses = {
     Aberto: styles.statusOpen,
     'Em andamento': styles.statusInProgress,

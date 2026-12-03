@@ -1,4 +1,4 @@
-const Dashboard = ({ tickets, setFilter }) => {
+const Dashboard = ({ tickets, setFilter, pesquisa, setPesquisa }) => {
   const totalAbertos = tickets.filter(
     (ticket) => ticket.status === 'Aberto',
   ).length;
@@ -12,13 +12,22 @@ const Dashboard = ({ tickets, setFilter }) => {
   function filtrar(filtro) {
     console.log(filtro);
     setFilter(filtro);
-    // if (filtro === 'Todos') {
-    //   return setFilter('Todos');
-    // }
-    // return setFilter(tickets.filter((ticket) => ticket.status === filtro));
   }
   return (
     <div>
+      <div>
+        <label htmlFor="pesquisar">Pesquisar:</label>
+        <input
+          name="pesquisar"
+          id="pesquisar"
+          type="text"
+          value={pesquisa}
+          onChange={({ target }) => {
+            setPesquisa(target.value);
+          }}
+        />
+      </div>
+
       <p>Quantidades total de chamados: {tickets.length} </p>
 
       <label htmlFor="filtrarTickets">Filtrar Chamados por:</label>

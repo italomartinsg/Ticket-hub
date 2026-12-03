@@ -7,7 +7,7 @@ import Dashboard from './components/Dashboard.jsx';
 function App() {
   const [dataTickets, setDataTickets] = React.useState(tickets);
   const [selectedFilter, setSelectedFilter] = React.useState('Todos');
-  console.log('Este é o filtro atual: ', selectedFilter);
+  const [pesquisa, setPesquisa] = React.useState('');
 
   function activeStatus(valueId, valueStatus) {
     setDataTickets((prev) => {
@@ -19,23 +19,40 @@ function App() {
     });
   }
 
-  const filteredTickets =
-    selectedFilter === 'Todos'
-      ? dataTickets
-      : dataTickets.filter((ticket) => ticket.status === selectedFilter);
+  const renderTasks = dataTickets.filter((ticket) => {
+    const statusValido =
+      selectedFilter === 'Todos' || ticket.status === selectedFilter;
+
+    const pesquisaValida = ticket.title
+      .toLowerCase()
+      .includes(pesquisa.trim().toLowerCase());
+
+    return statusValido && pesquisaValida;
+  });
+
   return (
     <>
-      <Dashboard tickets={dataTickets} setFilter={setSelectedFilter} />
+      <Dashboard
+        tickets={dataTickets}
+        setFilter={setSelectedFilter}
+        pesquisa={pesquisa}
+        setPesquisa={setPesquisa}
+      />
       <ul>
-        {filteredTickets.map((ticket) => {
-          return (
-            <TicketCard
-              key={ticket.id}
-              ticket={ticket}
-              onStatusChange={activeStatus}
-            />
-          );
-        })}
+        {renderTasks.length === 0 ? (
+          <li>Sem registros de tickets</li>
+        ) : (
+          renderTasks.map((ticket) => {
+            return (
+              <TicketCard
+                key={ticket.id}
+                ticket={ticket}
+                onStatusChange={activeStatus}
+              />
+            );
+          })
+        )}
+        {}
       </ul>
     </>
   );
