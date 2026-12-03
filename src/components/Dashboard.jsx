@@ -10,7 +10,6 @@ const Dashboard = ({ tickets, setFilter, pesquisa, setPesquisa }) => {
   ).length;
 
   function filtrar(filtro) {
-    console.log(filtro);
     setFilter(filtro);
   }
   return (

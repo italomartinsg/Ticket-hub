@@ -3,6 +3,7 @@ import tickets from './data/tickets.js';
 import TicketCard from './components/TicketCard';
 import React from 'react';
 import Dashboard from './components/Dashboard.jsx';
+import TicketForm from './components/TicketForm.jsx';
 
 function App() {
   const [dataTickets, setDataTickets] = React.useState(tickets);
@@ -19,6 +20,22 @@ function App() {
     });
   }
 
+  function addNewTicket(newTicket) {
+    function gerarID(prev) {
+      const maiorID = prev.reduce((acc, atual) => {
+        if (acc <= atual.id) {
+          acc = atual.id;
+          return acc;
+        }
+
+        return acc;
+      }, 0);
+      return maiorID + 1;
+    }
+
+    setDataTickets((prev) => [...prev, { id: gerarID(prev), ...newTicket }]);
+  }
+
   const renderTasks = dataTickets.filter((ticket) => {
     const statusValido =
       selectedFilter === 'Todos' || ticket.status === selectedFilter;
@@ -32,6 +49,7 @@ function App() {
 
   return (
     <>
+      <TicketForm addTicket={addNewTicket}></TicketForm>
       <Dashboard
         tickets={dataTickets}
         setFilter={setSelectedFilter}
