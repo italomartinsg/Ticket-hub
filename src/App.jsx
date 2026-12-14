@@ -9,7 +9,8 @@ function App() {
   const [dataTickets, setDataTickets] = React.useState(tickets);
   const [selectedFilter, setSelectedFilter] = React.useState('Todos');
   const [pesquisa, setPesquisa] = React.useState('');
-
+  const [editTicket, setEditTicket] = React.useState(null);
+  console.log(dataTickets);
   function activeStatus(valueId, valueStatus) {
     setDataTickets((prev) => {
       return prev.map((prevTicket) =>
@@ -47,9 +48,40 @@ function App() {
     return statusValido && pesquisaValida;
   });
 
+  function handleEdit(ticket) {
+    setEditTicket(ticket);
+  }
+
+  function updateTicket(updateTicket) {
+    setDataTickets((prev) => {
+      return prev.map((ticket) => {
+        if (ticket.id === updateTicket.id) {
+          return { ...ticket, ...updateTicket };
+        }
+        return ticket;
+      });
+    });
+    setEditTicket(null);
+  }
+  function cancelEdit() {
+    setEditTicket(null);
+  }
+  function deleteTicket(id) {
+    setDataTickets((prev) => {
+      return prev.filter((ticket) => ticket.id !== id);
+    });
+    if (editTicket && id === editTicket.id) {
+      setEditTicket(null);
+    }
+  }
   return (
     <>
-      <TicketForm addTicket={addNewTicket}></TicketForm>
+      <TicketForm
+        addTicket={addNewTicket}
+        editTicket={editTicket}
+        updateTicket={updateTicket}
+        cancelEdit={cancelEdit}
+      ></TicketForm>
       <Dashboard
         tickets={dataTickets}
         setFilter={setSelectedFilter}
@@ -66,6 +98,8 @@ function App() {
                 key={ticket.id}
                 ticket={ticket}
                 onStatusChange={activeStatus}
+                handleEdit={handleEdit}
+                deleteTicket={deleteTicket}
               />
             );
           })

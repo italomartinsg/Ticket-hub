@@ -1,6 +1,6 @@
 import React from 'react';
 
-const TicketForm = ({ addTicket }) => {
+const TicketForm = ({ addTicket, editTicket, updateTicket, cancelEdit }) => {
   const initialForm = {
     title: '',
     requester: '',
@@ -8,9 +8,24 @@ const TicketForm = ({ addTicket }) => {
     category: '',
     priority: '',
   };
+
   const [form, setForm] = React.useState(initialForm);
 
   const [error, setError] = React.useState(null);
+  React.useEffect(() => {
+    if (editTicket !== null) {
+      setForm({
+        id: editTicket.id,
+        title: editTicket.title,
+        requester: editTicket.requester,
+        description: editTicket.description,
+        category: editTicket.category,
+        priority: editTicket.priority,
+        status: editTicket.status,
+        createdAt: editTicket.createdAt,
+      });
+    }
+  }, [editTicket]);
 
   function handleChange({ target }) {
     const { id, value } = target;
@@ -25,11 +40,15 @@ const TicketForm = ({ addTicket }) => {
         description: form.description.trim(),
         category: form.category,
         priority: form.priority,
-        status: 'Aberto',
-        createdAt: new Date(),
+        status: editTicket ? editTicket.status : 'Aberto',
+        createdAt: editTicket ? editTicket.createdAt : new Date(),
       };
+      if (editTicket) {
+        updateTicket({ ...newTicket, id: editTicket.id });
+      } else {
+        addTicket(newTicket);
+      }
 
-      addTicket(newTicket);
       setForm(initialForm);
       setError(null);
     } else {
@@ -101,8 +120,27 @@ const TicketForm = ({ addTicket }) => {
       </select>
 
       <label htmlFor="status">Status Inicial</label>
-      <input type="text" id="status" name="status" value="Aberto" readOnly />
-      <button>Abrir chamado</button>
+      <input
+        type="text"
+        id="status"
+        name="status"
+        value={editTicket ? editTicket.status : 'Aberto'}
+        readOnly
+      />
+      <button> {editTicket ? 'Salvar Aterações' : 'Abrir Chamado'}</button>
+      {editTicket ? (
+        <button
+          type="button"
+          onClick={() => {
+            cancelEdit();
+            setForm(initialForm);
+          }}
+        >
+          Cancelar
+        </button>
+      ) : (
+        ''
+      )}
       {error && <p>{error}</p>}
     </form>
   );

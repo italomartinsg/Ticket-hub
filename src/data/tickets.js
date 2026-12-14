@@ -7,7 +7,7 @@ const tickets = [
     category: 'Hardware',
     priority: 'Alta',
     status: 'Concluído',
-    createdAt: new Date(),
+    createdAt: new Date('2026-11-18T09:15:00-03:00'),
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ const tickets = [
     category: 'Hardware',
     priority: 'Baixa',
     status: 'Aberto',
-    createdAt: new Date(),
+    createdAt: new Date('2026-11-24T14:40:00-03:00'),
   },
   {
     id: 3,
@@ -27,7 +27,7 @@ const tickets = [
     category: 'Internet',
     priority: 'Média',
     status: 'Em andamento',
-    createdAt: new Date(),
+    createdAt: new Date('2026-11-29T10:05:00-03:00'),
   },
   {
     id: 4,
@@ -38,7 +38,7 @@ const tickets = [
     category: 'Rede',
     priority: 'Alta',
     status: 'Aberto',
-    createdAt: new Date(),
+    createdAt: new Date('2026-12-02T08:50:00-03:00'),
   },
   {
     id: 5,
@@ -49,7 +49,7 @@ const tickets = [
     category: 'Software',
     priority: 'Alta',
     status: 'Em andamento',
-    createdAt: new Date(),
+    createdAt: new Date('2026-12-04T16:20:00-03:00'),
   },
   {
     id: 6,
@@ -60,7 +60,7 @@ const tickets = [
     category: 'Hardware',
     priority: 'Média',
     status: 'Aberto',
-    createdAt: new Date(),
+    createdAt: new Date('2026-12-07T11:30:00-03:00'),
   },
   {
     id: 7,
@@ -71,7 +71,7 @@ const tickets = [
     category: 'Acesso',
     priority: 'Baixa',
     status: 'Concluído',
-    createdAt: new Date(),
+    createdAt: new Date('2026-12-09T15:10:00-03:00'),
   },
   {
     id: 8,
@@ -82,7 +82,7 @@ const tickets = [
     category: 'Hardware',
     priority: 'Média',
     status: 'Em andamento',
-    createdAt: new Date(),
+    createdAt: new Date('2026-12-11T13:45:00-03:00'),
   },
   {
     id: 9,
@@ -93,7 +93,7 @@ const tickets = [
     category: 'Software',
     priority: 'Baixa',
     status: 'Aberto',
-    createdAt: new Date(),
+    createdAt: new Date('2026-12-12T10:25:00-03:00'),
   },
   {
     id: 10,
@@ -104,7 +104,7 @@ const tickets = [
     category: 'Software',
     priority: 'Média',
     status: 'Concluído',
-    createdAt: new Date(),
+    createdAt: new Date('2026-12-13T17:00:00-03:00'),
   },
 ];
 
