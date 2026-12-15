@@ -4,13 +4,18 @@ import TicketCard from './components/TicketCard';
 import React from 'react';
 import Dashboard from './components/Dashboard.jsx';
 import TicketForm from './components/TicketForm.jsx';
+import TicketDetails from './components/TicketDetails.jsx';
 
 function App() {
   const [dataTickets, setDataTickets] = React.useState(tickets);
   const [selectedFilter, setSelectedFilter] = React.useState('Todos');
   const [pesquisa, setPesquisa] = React.useState('');
   const [editTicket, setEditTicket] = React.useState(null);
-  console.log(dataTickets);
+  const [selectedTicket, setSelectedTicket] = React.useState(null);
+  const selectedTicketDetails = dataTickets.find(
+    (ticket) => ticket.id === selectedTicket,
+  );
+
   function activeStatus(valueId, valueStatus) {
     setDataTickets((prev) => {
       return prev.map((prevTicket) =>
@@ -73,6 +78,16 @@ function App() {
     if (editTicket && id === editTicket.id) {
       setEditTicket(null);
     }
+    if (selectedTicket === id) {
+      setSelectedTicket(null);
+    }
+  }
+
+  function handleViewDetails(ticket) {
+    setSelectedTicket(ticket.id);
+  }
+  function closeDetails() {
+    setSelectedTicket(null);
   }
   return (
     <>
@@ -81,6 +96,7 @@ function App() {
         editTicket={editTicket}
         updateTicket={updateTicket}
         cancelEdit={cancelEdit}
+        onStatusChange={activeStatus}
       ></TicketForm>
       <Dashboard
         tickets={dataTickets}
@@ -100,12 +116,17 @@ function App() {
                 onStatusChange={activeStatus}
                 handleEdit={handleEdit}
                 deleteTicket={deleteTicket}
+                handleViewDetails={handleViewDetails}
               />
             );
           })
         )}
         {}
       </ul>
+      <TicketDetails
+        selectedTicketDetails={selectedTicketDetails}
+        closeDetails={closeDetails}
+      />
     </>
   );
 }

@@ -1,6 +1,12 @@
 import styles from './TicketCard.module.css';
 
-const TicketCard = ({ ticket, onStatusChange, handleEdit, deleteTicket }) => {
+const TicketCard = ({
+  ticket,
+  onStatusChange,
+  handleEdit,
+  deleteTicket,
+  handleViewDetails,
+}) => {
   const statusClasses = {
     Aberto: styles.statusOpen,
     'Em andamento': styles.statusInProgress,
@@ -47,6 +53,14 @@ const TicketCard = ({ ticket, onStatusChange, handleEdit, deleteTicket }) => {
           }}
         >
           Editar
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            handleViewDetails(ticket);
+          }}
+        >
+          Detalhes
         </button>
       </p>
       <p>{ticket.description}</p>

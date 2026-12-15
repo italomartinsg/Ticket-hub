@@ -1,14 +1,13 @@
 import React from 'react';
+const initialForm = {
+  title: '',
+  requester: '',
+  description: '',
+  category: '',
+  priority: '',
+};
 
 const TicketForm = ({ addTicket, editTicket, updateTicket, cancelEdit }) => {
-  const initialForm = {
-    title: '',
-    requester: '',
-    description: '',
-    category: '',
-    priority: '',
-  };
-
   const [form, setForm] = React.useState(initialForm);
 
   const [error, setError] = React.useState(null);
@@ -24,6 +23,8 @@ const TicketForm = ({ addTicket, editTicket, updateTicket, cancelEdit }) => {
         status: editTicket.status,
         createdAt: editTicket.createdAt,
       });
+    } else {
+      setForm(initialForm);
     }
   }, [editTicket]);
 
@@ -119,14 +120,21 @@ const TicketForm = ({ addTicket, editTicket, updateTicket, cancelEdit }) => {
         <option value="Alta">Alta</option>
       </select>
 
-      <label htmlFor="status">Status Inicial</label>
-      <input
-        type="text"
-        id="status"
-        name="status"
-        value={editTicket ? editTicket.status : 'Aberto'}
-        readOnly
-      />
+      {editTicket ? (
+        ''
+      ) : (
+        <>
+          <label htmlFor="status">Status Inicial</label>
+          <input
+            type="text"
+            id="status"
+            name="status"
+            value={editTicket ? editTicket.status : 'Aberto'}
+            readOnly
+          />
+        </>
+      )}
+
       <button> {editTicket ? 'Salvar Aterações' : 'Abrir Chamado'}</button>
       {editTicket ? (
         <button
