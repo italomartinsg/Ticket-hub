@@ -7,11 +7,36 @@ import TicketForm from './components/TicketForm.jsx';
 import TicketDetails from './components/TicketDetails.jsx';
 
 function App() {
-  const [dataTickets, setDataTickets] = React.useState(tickets);
+  const [dataTickets, setDataTickets] = React.useState(() => {
+    const storedTickets = localStorage.getItem('tickethub-tickets');
+    if (!storedTickets) {
+      return tickets;
+    }
+
+    try {
+      const parsedTickets = JSON.parse(storedTickets);
+
+      if (Array.isArray(parsedTickets)) {
+        localStorage.removeItem('tickethub-tickets');
+        return parsedTickets;
+      } else {
+        return parsedTickets;
+      }
+    } catch (error) {
+      console.error('Erro ao carregar chamados: ', error);
+      return tickets;
+    }
+  });
   const [selectedFilter, setSelectedFilter] = React.useState('Todos');
   const [pesquisa, setPesquisa] = React.useState('');
   const [editTicket, setEditTicket] = React.useState(null);
   const [selectedTicket, setSelectedTicket] = React.useState(null);
+
+  React.useEffect(() => {
+    const ticketsJSON = JSON.stringify(dataTickets);
+    localStorage.setItem('tickethub-tickets', ticketsJSON);
+  }, [dataTickets]);
+
   const selectedTicketDetails = dataTickets.find(
     (ticket) => ticket.id === selectedTicket,
   );
