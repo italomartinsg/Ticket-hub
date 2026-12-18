@@ -5,22 +5,42 @@ import React from 'react';
 import Dashboard from './components/Dashboard.jsx';
 import TicketForm from './components/TicketForm.jsx';
 import TicketDetails from './components/TicketDetails.jsx';
+function isValidTicket(ticket) {
+  if (typeof ticket === 'object' && ticket !== null && !Array.isArray(ticket)) {
+    const validate =
+      typeof ticket.id === 'number' &&
+      typeof ticket.title === 'string' &&
+      typeof ticket.requester === 'string' &&
+      typeof ticket.description === 'string' &&
+      typeof ticket.category === 'string' &&
+      typeof ticket.priority === 'string' &&
+      typeof ticket.status === 'string' &&
+      typeof ticket.createdAt === 'string';
+
+    return validate;
+  } else {
+    return false;
+  }
+}
 
 function App() {
   const [dataTickets, setDataTickets] = React.useState(() => {
-    const storedTickets = localStorage.getItem('tickethub-tickets');
-    if (!storedTickets) {
-      return tickets;
-    }
-
     try {
+      const storedTickets = localStorage.getItem('tickethub-tickets');
+      if (!storedTickets) {
+        return tickets;
+      }
+
       const parsedTickets = JSON.parse(storedTickets);
 
-      if (Array.isArray(parsedTickets)) {
+      if (!Array.isArray(parsedTickets)) {
         localStorage.removeItem('tickethub-tickets');
-        return parsedTickets;
+        return tickets;
       } else {
-        return parsedTickets;
+        const validateTickets = parsedTickets.filter((ticket) =>
+          isValidTicket(ticket),
+        );
+        return validateTickets;
       }
     } catch (error) {
       console.error('Erro ao carregar chamados: ', error);
@@ -33,8 +53,12 @@ function App() {
   const [selectedTicket, setSelectedTicket] = React.useState(null);
 
   React.useEffect(() => {
-    const ticketsJSON = JSON.stringify(dataTickets);
-    localStorage.setItem('tickethub-tickets', ticketsJSON);
+    try {
+      const ticketsJSON = JSON.stringify(dataTickets);
+      localStorage.setItem('tickethub-tickets', ticketsJSON);
+    } catch (error) {
+      console.error('Erro ao inserir dados no storage: ', error);
+    }
   }, [dataTickets]);
 
   const selectedTicketDetails = dataTickets.find(
